@@ -1,5 +1,6 @@
 package embinmc.mod.strangeitems.client;
 
+import embinmc.mod.strangeitems.StrangeRegistryKeys;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -34,7 +35,7 @@ public class StatShowcaseScreen extends Screen {
 
     @Override
     protected void init() {
-        if (this.player == null) {
+        if (this.player == null || this.player.registryAccess().lookup(StrangeRegistryKeys.TRACKER_NEW).isEmpty()) {
             this.onClose();
             return;
         }
