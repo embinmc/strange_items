@@ -1,0 +1,46 @@
+name: Publish Strange Items release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Strange Items version
+        required: true
+        type: string
+      isLatest:
+        description: is latest version
+        required: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build the mod
+    runs-on: windows-latest
+    steps:
+     - name: Checkout this repo
+       uses: actions/checkout@v6
+
+     - name: Setup Java
+       uses: actions/setup-java@v5
+       with:
+         distribution: 'microsoft'
+         java-version: 25
+
+     - name: Setup gradle
+       uses: gradle/actions/setup-gradle@v6
+
+     - name: Build
+       run: ./gradlew build --stacktrace
+
+     - name: Release
+       uses: softprops/action-gh-release@v3
+       with:
+         tag_name: ${{ inputs.version }}
+         name: ${{ inputs.version }}
+         target_commitish: main
+         generate_release_notes: true
+         make_latest: ${{ inputs.isLatest }}
+         files: build/libs/*.jar
